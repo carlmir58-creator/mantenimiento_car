@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mantenimiento vehicular</title>
+<meta name="description" content="Lleva el mantenimiento de tu carro: kilometraje, cambios de aceite, SOAT, tecnomecánica e historial, con alertas a tiempo.">
+<meta name="theme-color" content="#1f3a5f">
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook) -->
+<meta property="og:title" content="Mantenimiento vehicular">
+<meta property="og:description" content="¿Cuándo te toca el cambio de aceite? La app lleva la cuenta por ti y te avisa a tiempo.">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mantenimiento">
+<style>
+  html, body { margin:0; height:100%; background:#1f3a5f; }
+  iframe { position:fixed; inset:0; width:100%; height:100%; border:0; }
+  #cargando { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; color:#fff;
+              font:600 16px/1.4 system-ui, sans-serif; text-align:center; padding:20px; }
+  #cargando a { color:#ffc94d; }
+</style>
+</head>
+<body>
+  <div id="cargando">Cargando…<br><small style="opacity:.7;font-weight:400">¿Tarda mucho? <a id="directo" href="#">Abrir directamente</a></small></div>
+  <iframe id="app" title="Mantenimiento vehicular" allow="camera; clipboard-write"></iframe>
+<script>
+  // ⬇⬇⬇  PEGA AQUÍ LA URL /exec DE TU IMPLEMENTACIÓN DE APPS SCRIPT  ⬇⬇⬇
+  const URL_APP = 'https://script.google.com/macros/s/TU_ID_DE_IMPLEMENTACION/exec';
+
+  // Pasa ?vista=movil o ?vista=pc a la app si vienen en el enlace
+  const vista = new URLSearchParams(location.search).get('vista');
+  const destino = URL_APP + (vista ? '?vista=' + encodeURIComponent(vista) : '');
+  document.getElementById('directo').href = destino;
+  const f = document.getElementById('app');
+  f.addEventListener('load', () => { document.getElementById('cargando').style.display = 'none'; });
+  f.src = destino;
+</script>
+</body>
+</html>
